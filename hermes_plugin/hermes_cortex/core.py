@@ -102,27 +102,11 @@ def current_profile_name() -> str:
     return "default"
 
 
-def _read_dotenv(path: Path) -> dict[str, str]:
-    out: dict[str, str] = {}
-    if not path.is_file():
-        return out
-    try:
-        for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
-            s = line.strip()
-            if s and not s.startswith("#") and "=" in s:
-                k, v = s.split("=", 1)
-                out[k.strip()] = v.strip().strip('"').strip("'")
-    except OSError:
-        pass
-    return out
-
-
 def resolve_cortex_config() -> dict[str, Any]:
     root = resolve_hermes_root()
-    dotenv = _read_dotenv(root / ".env")
 
     def _get(key: str, default: str = "") -> str:
-        return (os.environ.get(key) or dotenv.get(key) or default).strip()
+        return (os.environ.get(key) or default).strip()
 
     data_dir_raw = _get("CORTEX_DATA_DIR")
     data_dir = Path(data_dir_raw).expanduser().resolve() if data_dir_raw else (root / "cortex")
