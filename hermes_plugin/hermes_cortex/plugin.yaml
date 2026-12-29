@@ -1,0 +1,5 @@
+name: hermes-cortex
+version: 0.2.0
+description: Shared bidirectional memory between Hermes Agent and external AI tools (Webapp tab, REST API, universal memory hooks, and native tools).
+author: Luis "Skedar" Rizzi
+license: MIT

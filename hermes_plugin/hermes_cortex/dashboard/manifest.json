@@ -1,0 +1,14 @@
+{
+  "name": "hermes-cortex",
+  "label": "Cortex",
+  "description": "Shared bidirectional memory between Hermes Agent and external AI tools",
+  "icon": "Cpu",
+  "version": "0.2.0",
+  "tab": {
+    "path": "/cortex",
+    "position": "after:skills"
+  },
+  "entry": "dist/index.js",
+  "css": "dist/style.css",
+  "api": "plugin_api.py"
+}
